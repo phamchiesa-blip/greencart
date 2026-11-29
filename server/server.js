@@ -3,7 +3,7 @@ import cookieParser from "cookie-parser";
 import express from "express"
 import cors from 'cors'
 import connectDB from "./config/db.js";
-import userRouter from "./router/UserRoute.js";
+import userRouter from "./router/userRoute.js";
 import sellerRouter from "./router/sellerRoute.js";
 import connectCloudinary from './config/cloudinary.js'
 import productRouter from "./router/productRoute.js";
@@ -15,8 +15,9 @@ import { stripeWebhooks } from "./controllers/orderController.js";
 const app = express();
 const PORT = process.env.PORT || 4000;
 
-await connectDB();
-await connectCloudinary();
+// Connect services
+connectDB();
+connectCloudinary();
 
 // Allow multiple origin 
 const allowOrigins = ['http://localhost:5173']; 
@@ -39,6 +40,15 @@ app.use(cors({
     },
     credentials: true
 }));
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+    } catch (err) {
+        console.error("Database connection error in middleware:", err.message);
+    }
+    next();
+});
 
 app.get("/", (req, res) => {
     res.send("API is working ...");
