@@ -20,7 +20,7 @@ connectDB();
 connectCloudinary();
 
 // Allow multiple origin 
-const allowOrigins = ['http://localhost:5173']; 
+const allowOrigins = ['http://localhost:5173', 'https://greencart-delta-five.vercel.app']; 
 if (process.env.CLIENT_URL) {
     allowOrigins.push(process.env.CLIENT_URL);
 }
